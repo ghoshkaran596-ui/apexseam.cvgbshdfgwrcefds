@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner With Us — ApexSeam</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: #0d1424;
+  --surface-2: #121c30;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body.menu-open {
+  overflow: hidden;
+  height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar - FrameMetric Style */
+.navbar {
+  position: sticky; top: 0; z-index: 2000;
+  background: #070b14;
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.brand-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 28px;
+}
+.nav-links a {
+  font-size: 0.95rem; font-weight: 500; color: var(--muted); transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; border: none; transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); background: rgba(59,130,246,0.08); }
+.btn-whatsapp { background: #16a34a; color: #fff; }
+.btn-whatsapp:hover { background: #15803d; }
+
+.menu-toggle {
+  display: none; background: none; border: none; color: var(--text);
+  font-size: 1.6rem; cursor: pointer; line-height: 1; padding: 4px 8px;
+}
+
+/* Mobile Drawer - Solid Fullscreen Overlay */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    height: calc(100dvh - 70px);
+    background-color: #070b14;
+    z-index: 9999;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px 40px;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a:not(.btn) {
+    width: 100%; padding: 18px 0; font-size: 1.15rem; font-weight: 600;
+    border-bottom: 1px solid var(--border); color: #f8fafc;
+  }
+  .nav-links .btn {
+    width: 100%; margin-top: 28px; border-radius: 999px; padding: 15px; font-size: 1rem;
+  }
+}
+
+/* Sections & Cards */
+section { padding: 72px 0; }
+.badge {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14); color: #60a5fa;
+  font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 18px; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; font-weight: 700; margin-bottom: 14px; }
+h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 660px; margin-bottom: 28px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 26px; transition: border-color 0.2s;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card:hover { border-color: rgba(59, 130, 246, 0.45); }
+.card.featured {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--surface) 100%);
+}
+.pkg-price {
+  font-size: 1.45rem; font-weight: 800; color: #34d399; margin: 8px 0 12px;
+}
+.pkg-list {
+  list-style: none; margin: 14px 0 24px; color: #cbd5e1; font-size: 0.93rem;
+}
+.pkg-list li {
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+}
+.pkg-list li:last-child { border-bottom: none; }
+.stat-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--border); }
+.stat-num { font-size: 1.8rem; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 0.85rem; color: var(--muted); }
+
+/* Pipeline Table */
+.pipeline-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-top: 36px;
+}
+.pipeline-item {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.pipeline-item:last-child { border-bottom: none; }
+.pill-green {
+  background: rgba(16, 185, 129, 0.14); color: #34d399; padding: 4px 12px;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 600; display: inline-block;
+}
+.pill-blue {
+  background: rgba(59, 130, 246, 0.18); color: #60a5fa; padding: 4px 12px;
+  border-radius: 999px; font-size: 0.8rem; font-weight: 600; display: inline-block;
+}
+
+/* Forms */
+.tab-group { display: flex; gap: 12px; margin-bottom: 24px; }
+.tab-btn {
+  flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer;
+}
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.form-group { margin-bottom: 18px; }
+label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+input, select, textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); font-size: 0.95rem; font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+/* Comparison Table */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--surface); border-radius: 14px; overflow: hidden; }
+th, td { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-size: 0.9rem; color: #93c5fd; }
+
+/* CTA Banner */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(16,185,129,0.12));
+  border: 1px solid rgba(59,130,246,0.35); border-radius: 20px; padding: 44px 28px; text-align: center;
+}
+
+/* Footer & Floating WhatsApp */
+footer { border-top: 1px solid var(--border); padding: 48px 0 32px; color: var(--muted); font-size: 0.9rem; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; margin-bottom: 28px; }
+.wa-float {
+  position: fixed; bottom: 20px; right: 20px; z-index: 999;
+  background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 999px;
+  font-weight: 600; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  display: flex; align-items: center; gap: 8px;
+}
+.wa-float:hover { background: #15803d; }
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#0d1526" stroke="#3b82f6" stroke-width="3"/>
+  <polygon points="32,12 50,22 32,32 14,22" fill="#3b82f6"/>
+  <polygon points="14,30 32,40 50,30 50,36 32,46 14,36" fill="#f8fafc"/>
+  <polygon points="14,41 32,51 50,41 50,47 32,57 14,47" fill="#10b981"/>
+</svg>
+        <span>ApexSeam</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" >Home</a>
+        <a href="creators.html" >For Creators</a>
+        <a href="brands.html" >For Brands</a>
+        <a href="case-studies.html" >Packages</a>
+        <a href="contact.html" class="btn btn-primary">Partner With Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section>
+  <div class="container">
+    <span class="badge">Direct Onboarding Desk</span>
+    <h1>Partner With ApexSeam</h1>
+    <p class="lead">Select your profile below. Submitting the form formats your details and connects you directly with our WhatsApp partnership desk.</p>
+
+    <div class="grid-2" style="align-items:start; margin-top:28px;">
+      <div class="card">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" id="tabCreator">I'm a Creator</button>
+          <button type="button" class="tab-btn" id="tabBrand">I'm a Brand</button>
+        </div>
+
+        <form id="creatorForm">
+          <div class="form-group">
+            <label for="cName">Your Full Name</label>
+            <input type="text" id="cName" placeholder="e.g. Rohan Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="cPlatform">Primary Platform</label>
+            <select id="cPlatform">
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="YouTube Long-Form">YouTube Long-Form</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+              <option value="Both YouTube & Instagram">Both YouTube &amp; Instagram</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cHandle">Channel Name / @Username / Link</label>
+            <input type="text" id="cHandle" placeholder="e.g. @rohancreates or youtube.com/@rohan" required />
+          </div>
+          <div class="form-group">
+            <label for="cFollowers">Total Followers / Subscribers</label>
+            <input type="text" id="cFollowers" placeholder="e.g. 2,500 followers" required />
+          </div>
+          <div class="form-group">
+            <label for="cViews">Average Views per Reel / Video</label>
+            <input type="text" id="cViews" placeholder="e.g. 4,000 avg views" required />
+          </div>
+          <div class="form-group">
+            <label for="cNiche">Content Niche</label>
+            <select id="cNiche">
+              <option value="Tech & AI">Tech &amp; AI</option>
+              <option value="Skincare & Grooming">Skincare &amp; Grooming</option>
+              <option value="Finance & Student">Finance &amp; Student</option>
+              <option value="Lifestyle & Comedy">Lifestyle &amp; Comedy</option>
+              <option value="Gaming & Entertainment">Gaming &amp; Entertainment</option>
+              <option value="Fitness & Wellness">Fitness &amp; Wellness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cContact">Your WhatsApp Number or Email</label>
+            <input type="text" id="cContact" placeholder="e.g. +91 98XXXXXXXX" required />
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Submit &amp; Send on WhatsApp</button>
+        </form>
+
+        <form id="brandForm" style="display:none;">
+          <div class="form-group">
+            <label for="bName">Brand / Company Name</label>
+            <input type="text" id="bName" placeholder="e.g. GlowSkin India" required />
+          </div>
+          <div class="form-group">
+            <label for="bWebsite">Brand Website or Instagram Handle</label>
+            <input type="text" id="bWebsite" placeholder="e.g. glowskin.in or @glowskin" required />
+          </div>
+          <div class="form-group">
+            <label for="bPlatform">Select Campaign Package</label>
+            <select id="bPlatform">
+              <option value="Nano Launch Bundle (Starter Pack)">Nano Launch Bundle (Starter Pack)</option>
+              <option value="Growth Collab Pack (Most Popular)">Growth Collab Pack (Most Popular)</option>
+              <option value="UGC Ad Creative Bundle">UGC Ad Creative Bundle</option>
+              <option value="Custom Multi-Platform Campaign">Custom Multi-Platform Campaign</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bTier">Preferred Creator Size</label>
+            <select id="bTier">
+              <option value="Nano Creators (1K - 5K followers)">Nano Creators (1K – 5K followers)</option>
+              <option value="Micro Creators (5K - 25K followers)">Micro Creators (5K – 25K followers)</option>
+              <option value="Mixed Bundle (Nano + Micro)">Mixed Bundle (Nano + Micro)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bBudget">Your Proposed Campaign Budget</label>
+            <input type="text" id="bBudget" placeholder="Enter your budget (e.g. ₹3,000 or ₹10,000)" required />
+          </div>
+          <div class="form-group">
+            <label for="bContact">Your Name &amp; Contact (WhatsApp / Email)</label>
+            <input type="text" id="bContact" placeholder="e.g. Ananya - +91 98XXXXXXXX" required />
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Send Budget &amp; Request Roster on WhatsApp</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:20px;">
+          <h3>Direct WhatsApp Partnership Desk</h3>
+          <p style="color:var(--muted); margin-bottom:14px;">Prefer chatting directly? Message our talent &amp; brand desk for immediate onboarding or custom campaign quotes.</p>
+          <a href="https://wa.me/919862718243?text=Hi%20ApexSeam%2C%20I%20would%20like%20to%20partner%20with%20your%20agency." target="_blank" class="btn btn-whatsapp">
+            Message +91 98627 18243
+          </a>
+        </div>
+        <div class="card">
+          <h3>What Happens After You Apply?</h3>
+          <p style="color:var(--muted); margin-bottom:10px;"><strong>For Creators:</strong> We review your channel within 24 hours, prepare your 1-page Media Kit, and add you to active brand pitch lists.</p>
+          <p style="color:var(--muted);"><strong>For Brands:</strong> Within 24 hours, you receive a curated PDF shortlist of vetted creators matching your proposed budget and audience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#0d1526" stroke="#3b82f6" stroke-width="3"/>
+  <polygon points="32,12 50,22 32,32 14,22" fill="#3b82f6"/>
+  <polygon points="14,30 32,40 50,30 50,36 32,46 14,36" fill="#f8fafc"/>
+  <polygon points="14,41 32,51 50,41 50,47 32,57 14,47" fill="#10b981"/>
+</svg>
+            <span>ApexSeam</span>
+          </div>
+          <p style="max-width:340px;">Creator talent management &amp; brand sponsorship agency seamlessly connecting vetted YouTube and Instagram creators with high-growth D2C brands.</p>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:10px;">Quick Links</h4>
+          <p><a href="creators.html">For Creators (0% Upfront)</a></p>
+          <p><a href="brands.html">For Brands &amp; Startups</a></p>
+          <p><a href="case-studies.html">Campaign Packages</a></p>
+          <p><a href="contact.html">Partner With Us</a></p>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:10px;">Direct Partnership Desk</h4>
+          <p>WhatsApp: <a href="https://wa.me/919862718243" target="_blank" style="color:#34d399;">+91 98627 18243</a></p>
+          <p>Creators &amp; Brands Onboarding: 24–48 Hours</p>
+        </div>
+      </div>
+      <p style="border-top:1px solid var(--border); padding-top:20px;">&copy; 2026 ApexSeam Talent &amp; Media. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919862718243?text=Hi%20ApexSeam%20Team%2C%20I%20want%20to%20inquire%20about%20brand%20sponsorships." target="_blank" class="wa-float">
+    Chat on WhatsApp
+  </a>
+  <script>
+const WHATSAPP_NUMBER = "919862718243";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (toggle && navLinks) {
+    toggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      toggle.textContent = isOpen ? "✕" : "☰";
+    });
+  }
+
+  const creatorTab = document.getElementById("tabCreator");
+  const brandTab = document.getElementById("tabBrand");
+  const creatorForm = document.getElementById("creatorForm");
+  const brandForm = document.getElementById("brandForm");
+
+  if (creatorTab && brandTab && creatorForm && brandForm) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("type") === "brand") {
+      brandTab.classList.add("active");
+      creatorTab.classList.remove("active");
+      brandForm.style.display = "block";
+      creatorForm.style.display = "none";
+    }
+
+    creatorTab.addEventListener("click", () => {
+      creatorTab.classList.add("active");
+      brandTab.classList.remove("active");
+      creatorForm.style.display = "block";
+      brandForm.style.display = "none";
+    });
+
+    brandTab.addEventListener("click", () => {
+      brandTab.classList.add("active");
+      creatorTab.classList.remove("active");
+      brandForm.style.display = "block";
+      creatorForm.style.display = "none";
+    });
+  }
+
+  if (creatorForm) {
+    creatorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const platform = document.getElementById("cPlatform").value;
+      const handle = document.getElementById("cHandle").value.trim();
+      const followers = document.getElementById("cFollowers").value.trim();
+      const views = document.getElementById("cViews").value.trim();
+      const niche = document.getElementById("cNiche").value;
+      const contact = document.getElementById("cContact").value.trim();
+
+      const msg = `*New Creator Roster Application — ApexSeam*%0A%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Platform:* ${encodeURIComponent(platform)}%0A` +
+        `*Channel / Handle:* ${encodeURIComponent(handle)}%0A` +
+        `*Followers / Subs:* ${encodeURIComponent(followers)}%0A` +
+        `*Avg Views:* ${encodeURIComponent(views)}%0A` +
+        `*Niche:* ${encodeURIComponent(niche)}%0A` +
+        `*WhatsApp / Email:* ${encodeURIComponent(contact)}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+  }
+
+  if (brandForm) {
+    brandForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const brand = document.getElementById("bName").value.trim();
+      const website = document.getElementById("bWebsite").value.trim();
+      const platform = document.getElementById("bPlatform").value;
+      const tier = document.getElementById("bTier").value;
+      const budget = document.getElementById("bBudget").value.trim();
+      const contact = document.getElementById("bContact").value.trim();
+
+      const msg = `*New Brand Campaign Inquiry — ApexSeam*%0A%0A` +
+        `*Brand / Company:* ${encodeURIComponent(brand)}%0A` +
+        `*Website / IG:* ${encodeURIComponent(website)}%0A` +
+        `*Selected Package:* ${encodeURIComponent(platform)}%0A` +
+        `*Creator Size:* ${encodeURIComponent(tier)}%0A` +
+        `*Brand's Proposed Budget:* ${encodeURIComponent(budget)}%0A` +
+        `*Contact Info:* ${encodeURIComponent(contact)}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+  }
+});
+</script>
+</body>
+</html>
