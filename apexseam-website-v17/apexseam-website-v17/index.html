@@ -3,573 +3,556 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexSeam | Website Building &amp; Social Media Management Agency</title>
+  <title>ApexSeam — Web Development, SMM & Video Editing with SEO</title>
   <link rel="icon" type="image/png" href="favicon.png" />
-  
-<style>
-  :root {
-    --bg: #070b14;
-    --surface: #0d1424;
-    --surface-2: #121c32;
-    --border: rgba(148, 163, 184, 0.14);
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-2: #0284c7;
-    --glow: rgba(56, 189, 248, 0.18);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-hover: #162038;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #38bdf8;
+  --success: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body.menu-open { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-  /* Navbar */
-  .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(7, 11, 20, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 70px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-  }
-  .brand img {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    display: block;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .nav-links a {
-    font-size: 0.94rem;
-    color: var(--muted);
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--text); }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #04101d;
-    box-shadow: 0 8px 24px var(--glow);
-  }
-  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
-  .btn-outline {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: var(--border);
-    color: var(--text);
-  }
-  .btn-outline:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
-  .btn-sm { padding: 8px 15px; font-size: 0.86rem; }
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 11, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: block;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links a {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-outline {
+  background: rgba(255,255,255,0.03);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--primary); background: rgba(59,130,246,0.08); }
+.btn-sm { padding: 9px 18px; font-size: 0.88rem; }
+.btn-block { width: 100%; }
 
-  /* Mobile Drawer */
-  .menu-btn {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    font-size: 1.3rem;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-  }
-  .mobile-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #070b14;
-    padding: 24px;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .mobile-overlay.open { display: flex; }
-  .mobile-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-  }
-  .mobile-links {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 28px;
-  }
-  .mobile-links a {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text);
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
+/* Mobile Menu */
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #070b14;
+  padding: 20px;
+  flex-direction: column;
+}
+.mobile-drawer.open { display: flex; }
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 24px;
+}
+.drawer-links a {
+  padding: 14px 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.drawer-links a.active, .drawer-links a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
 
-  /* Hero & Sections */
-  .hero {
-    padding: 84px 0 68px;
-    text-align: center;
-    background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 60%);
-  }
-  .badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    color: var(--accent);
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 18px;
-  }
-  h1 {
-    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    max-width: 820px;
-    margin: 0 auto 18px;
-  }
-  .hero p {
-    color: var(--muted);
-    font-size: 1.08rem;
-    max-width: 640px;
-    margin: 0 auto 30px;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  section { padding: 68px 0; }
-  .section-head {
-    text-align: center;
-    max-width: 680px;
-    margin: 0 auto 44px;
-  }
-  .section-head h2 {
-    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 10px;
-  }
-  .section-head p { color: var(--muted); font-size: 0.98rem; }
+/* Sections */
+.hero {
+  padding: 84px 0 70px;
+  text-align: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 840px;
+  margin: 0 auto 20px;
+}
+.hero p {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto 32px;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 56px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.metric-item h3 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.metric-item p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
 
-  /* Grids & Cards */
-  .grid-4 {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(56, 189, 248, 0.42);
-  }
-  .card.featured {
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), var(--surface) 45%);
-    border-color: rgba(56, 189, 248, 0.5);
-  }
-  .tag-pill {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-  .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-  .price {
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--text);
-    margin: 8px 0 4px;
-  }
-  .price span { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
-  .card p.desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-  .list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 9px; }
-  .list li {
-    font-size: 0.89rem;
-    color: #cbd5e1;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .list li::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: 800;
-  }
+.section { padding: 72px 0; border-top: 1px solid var(--border); }
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+.section-head h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.section-head p { color: var(--muted); font-size: 1rem; }
 
-  /* Forms */
-  .form-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 32px;
-    max-width: 680px;
-    margin: 0 auto;
-  }
-  .form-group { margin-bottom: 18px; }
-  label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 7px; color: #e2e8f0; }
-  input, select, textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 0.94rem;
-    font-family: inherit;
-  }
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+/* Grid & Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
-  /* CTA & Footer */
-  .cta-box {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(13, 20, 36, 0.95));
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    border-radius: 20px;
-    padding: 46px 28px;
-    text-align: center;
-  }
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 42px 0;
-    margin-top: 40px;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-  }
-  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--text); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: rgba(59, 130, 246, 0.45); transform: translateY(-2px); }
+.card.featured {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, rgba(59,130,246,0.1) 0%, var(--surface) 100%);
+  position: relative;
+}
+.pill-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+.price {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 6px 0 16px;
+  color: var(--text);
+}
+.price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.feature-list {
+  list-style: none;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+.feature-list li {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  padding: 6px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.feature-list li::before {
+  content: "✓";
+  color: var(--success);
+  font-weight: 700;
+}
 
-  @media (max-width: 980px) {
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 680px) {
-    .nav-links, .nav-cta { display: none; }
-    .menu-btn { display: flex; }
-    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  }
+/* Category Tabs on Services Page */
+.cat-header {
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cat-header h3 { font-size: 1.55rem; font-weight: 800; }
+.cat-header span { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+
+/* Form */
+.form-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #e2e8f0;
+}
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #070b14;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+.form-control:focus { outline: none; border-color: var(--primary); }
+
+/* CTA Banner */
+.cta-box {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 20px;
+  padding: 48px 28px;
+  text-align: center;
+}
+.cta-box h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+.cta-box p { color: #cbd5e1; max-width: 580px; margin: 0 auto 26px; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a:hover { color: var(--text); }
+
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+  .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .hero { padding: 56px 0 48px; }
+  .form-card { padding: 22px; }
+}
 </style>
-
 </head>
 <body>
-  
-<header class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="brand">
-      <img src="favicon.png" alt="ApexSeam Logo" />
-      <span>ApexSeam</span>
-    </a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="services.html" >Services &amp; Plans</a>
-      <a href="portfolio.html" >Sample Blueprints</a>
-      <a href="contact.html" >Start Project</a>
-    </nav>
-    <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary btn-sm">Get Started</a>
-    </div>
-    <button class="menu-btn" onclick="toggleMenu(true)" aria-label="Open Menu">☰</button>
-  </div>
-</header>
-
-<div id="mobileDrawer" class="mobile-overlay">
-  <div>
-    <div class="mobile-top">
-      <a href="index.html" class="brand" onclick="toggleMenu(false)">
-        <img src="favicon.png" alt="ApexSeam Logo" />
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="favicon.png" alt="ApexSeam" class="brand-logo" />
         <span>ApexSeam</span>
       </a>
-      <button class="menu-btn" style="display:flex;" onclick="toggleMenu(false)" aria-label="Close Menu">✕</button>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html" class="">Services & Plans</a>
+        <a href="portfolio.html" class="">Blueprints</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Start a Project</a>
+      </nav>
+      <button class="menu-btn" id="openMenu" aria-label="Open Menu">☰</button>
     </div>
-    <div class="mobile-links">
-      <a href="index.html" onclick="toggleMenu(false)">Home</a>
-      <a href="services.html" onclick="toggleMenu(false)">Services &amp; Plans</a>
-      <a href="portfolio.html" onclick="toggleMenu(false)">Sample Blueprints</a>
-      <a href="contact.html" onclick="toggleMenu(false)">Start Project</a>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-top">
+      <a href="index.html" class="brand">
+        <img src="favicon.png" alt="ApexSeam" class="brand-logo" />
+        <span>ApexSeam</span>
+      </a>
+      <button class="menu-btn" id="closeMenu" style="display:inline-flex;">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html" class="">Services & Plans</a>
+      <a href="portfolio.html" class="">Blueprints</a>
+      <a href="contact.html" class="">Start a Project</a>
+    </div>
+    <div style="margin-top:auto;">
+      <a href="contact.html" class="btn btn-primary btn-block">Start a Project</a>
     </div>
   </div>
-  <a href="contact.html" class="btn btn-primary" style="width:100%;" onclick="toggleMenu(false)">Book a Plan Now</a>
-</div>
 
+  <main>
+<section class="hero">
+  <div class="container">
+    <div class="badge">Web Development • Social Media Growth • Video Editing + SEO</div>
+    <h1>Build Your Digital Presence. Scale With High-Retention Content.</h1>
+    <p>ApexSeam helps businesses, founders, and creators launch fast websites, manage consistent social media feeds, and edit high-retention Reels & YouTube videos engineered with SEO.</p>
+    <div class="hero-actions">
+      <a href="services.html" class="btn btn-primary">Explore Services & Plans</a>
+      <a href="contact.html" class="btn btn-outline">Start a Project</a>
+    </div>
 
-  <section class="hero">
-    <div class="container">
-      <span class="badge">Web Development + Social Media Management</span>
-      <h1>High-Converting Websites &amp; Daily Social Growth Under One Roof</h1>
-      <p>ApexSeam builds fast, modern websites and manages consistent Instagram posts &amp; Reels for businesses, creators, and startups—starting at just ₹1,000.</p>
+    <div class="metrics-strip">
+      <div class="metric-item">
+        <h3>3-in-1</h3>
+        <p>Web, SMM & Video Editing</p>
+      </div>
+      <div class="metric-item">
+        <h3>48–72 Hrs</h3>
+        <p>Fast Website & Edit Turnaround</p>
+      </div>
+      <div class="metric-item">
+        <h3>SEO-First</h3>
+        <p>Search-Ranked Videos & Pages</p>
+      </div>
+      <div class="metric-item">
+        <h3>100%</h3>
+        <p>Custom & Flexible Scope</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Three Core Growth Pillars</h2>
+      <p>Everything your brand or channel needs to look credible, stay active, and convert viewers into customers.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill-tag">01 • Web Building</span>
+        <h3>High-Converting Websites</h3>
+        <p>Clean, mobile-responsive landing pages and multi-page websites built for fast loading speed, SEO structure, and instant lead capture.</p>
+        <ul class="feature-list">
+          <li>Modern dark or light UI tailored to your brand</li>
+          <li>Mobile-first layout & fast page load</li>
+          <li>On-page SEO meta tags & direct inquiry forms</li>
+        </ul>
+        <a href="services.html#web-plans" class="btn btn-outline btn-sm">View Web Options →</a>
+      </div>
+
+      <div class="card">
+        <span class="pill-tag">02 • Social Media (SMM)</span>
+        <h3>Consistent Feed & Reels Management</h3>
+        <p>Done-for-you Instagram & Facebook content calendars featuring branded carousels, static posts, and engaging short-form Reels.</p>
+        <ul class="feature-list">
+          <li>Custom graphic posts & brand-aligned grid</li>
+          <li>Scroll-stopping short Reels for organic reach</li>
+          <li>Captions, hashtags & monthly consistency</li>
+        </ul>
+        <a href="services.html#smm-plans" class="btn btn-outline btn-sm">View SMM Options →</a>
+      </div>
+
+      <div class="card">
+        <span class="pill-tag">03 • Video Editing + SEO</span>
+        <h3>Retention Editing & Search SEO</h3>
+        <p>Frame-accurate short-form & YouTube editing paired with keyword-researched titles, descriptions, and tags so your videos rank and retain.</p>
+        <ul class="feature-list">
+          <li>Dynamic captions, B-roll, SFX & hook pacing</li>
+          <li>YouTube & Instagram SEO keywords + titles</li>
+          <li>High-CTR thumbnail & cover direction</li>
+        </ul>
+        <a href="services.html#video-plans" class="btn btn-outline btn-sm">View Editing + SEO →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>How ApexSeam Works</h2>
+      <p>No bloated agency retainers or confusing delays—just a simple 3-step execution workflow.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill-tag">Step 1</span>
+        <h3>Pick a Service or Custom Scope</h3>
+        <p>Choose a website build, monthly social media management, or retention video editing with SEO—or tell us your custom requirement.</p>
+      </div>
+      <div class="card">
+        <span class="pill-tag">Step 2</span>
+        <h3>Fast Production & Review</h3>
+        <p>We share your first website draft, post designs, or edited video cut within 48–72 hours for your review and feedback.</p>
+      </div>
+      <div class="card">
+        <span class="pill-tag">Step 3</span>
+        <h3>Launch, Rank & Grow</h3>
+        <p>Go live with a polished website, an active social feed, and SEO-optimized videos built to bring inbound leads and views.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to Upgrade Your Website, Feed, or Videos?</h2>
+      <p>Explore our transparent plans or send your custom project brief directly to <strong>apexseam@gmail.com</strong>.</p>
       <div class="hero-actions">
-        <a href="services.html" class="btn btn-primary">Explore Plans &amp; Pricing</a>
-        <a href="contact.html" class="btn btn-outline">Request Custom Plan</a>
+        <a href="services.html" class="btn btn-primary">See Plans & Pricing</a>
+        <a href="contact.html" class="btn btn-outline">Request Custom Quote</a>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-head">
-        <h2>Simple, Transparent Monthly &amp; One-Time Plans</h2>
-        <p>Choose a ready-made Social Media Management or Website Building plan—or send us your custom requirements.</p>
-      </div>
-
-      <h3 style="margin-bottom:18px; font-size:1.3rem; color:var(--accent);">Social Media Management (SMM)</h3>
-      <div class="grid-4" style="margin-bottom:46px;">
-        <div class="card">
-          <div>
-            <span class="tag-pill">SMM Starter</span>
-            <h3>12 Posts Plan</h3>
-            <div class="price">₹1,000 <span>/ month</span></div>
-            <p class="desc">Consistent feed presence with clean branded graphics.</p>
-            <ul class="list">
-              <li>12 Custom Designed Posts</li>
-              <li>Captions &amp; Hashtag Research</li>
-              <li>Consistent Brand Colors</li>
-            </ul>
-          </div>
-          <button class="btn btn-outline" onclick="bookPlan('SMM — 12 Posts', '₹1,000/month')">Select Plan</button>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <span class="tag-pill">Most Popular</span>
-            <h3>12 Posts + 3 Reels</h3>
-            <div class="price">₹2,000 <span>/ month</span></div>
-            <p class="desc">Balanced feed posts plus short-form Reels for organic reach.</p>
-            <ul class="list">
-              <li>12 Custom Posts</li>
-              <li>3 High-Retention Reels</li>
-              <li>Captions, Hooks &amp; Hashtags</li>
-            </ul>
-          </div>
-          <button class="btn btn-primary" onclick="bookPlan('SMM — 12 Posts + 3 Reels', '₹2,000/month')">Select Plan</button>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag-pill">SMM Growth</span>
-            <h3>15 Posts + 5 Reels</h3>
-            <div class="price">₹3,000 <span>/ month</span></div>
-            <p class="desc">Maximum monthly output to accelerate profile discovery.</p>
-            <ul class="list">
-              <li>15 Custom Posts</li>
-              <li>5 Edited Reels</li>
-              <li>Content Calendar &amp; Strategy</li>
-            </ul>
-          </div>
-          <button class="btn btn-outline" onclick="bookPlan('SMM — 15 Posts + 5 Reels', '₹3,000/month')">Select Plan</button>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag-pill">Flexible</span>
-            <h3>Custom SMM Plan</h3>
-            <div class="price">Custom <span>/ month</span></div>
-            <p class="desc">Need daily Reels, Stories, or a specific post count? Tell us.</p>
-            <ul class="list">
-              <li>Choose Your Post &amp; Reel Count</li>
-              <li>Custom Posting Schedule</li>
-              <li>Tailored to Your Budget</li>
-            </ul>
-          </div>
-          <a href="contact.html?service=Custom+SMM+Plan" class="btn btn-outline">Build Custom Plan</a>
-        </div>
-      </div>
-
-      <h3 style="margin-bottom:18px; font-size:1.3rem; color:var(--accent);">Website Building (One-Time)</h3>
-      <div class="grid-4">
-        <div class="card">
-          <div>
-            <span class="tag-pill">Web Basic</span>
-            <h3>Single Page Website</h3>
-            <div class="price">₹1,000 <span>one-time</span></div>
-            <p class="desc">Fast, mobile-responsive landing page for links, offers, or local shops.</p>
-            <ul class="list">
-              <li>1 Complete Landing Page</li>
-              <li>Mobile &amp; Tablet Responsive</li>
-              <li>Direct Contact / Inquiry Form</li>
-            </ul>
-          </div>
-          <button class="btn btn-outline" onclick="bookPlan('Single Page Website', '₹1,000 one-time')">Select Plan</button>
-        </div>
-
-        <div class="card featured">
-          <div>
-            <span class="tag-pill">Best Value</span>
-            <h3>3 Page Website</h3>
-            <div class="price">₹3,000 <span>one-time</span></div>
-            <p class="desc">Clean multi-page website (Home, Services, Contact) for growing brands.</p>
-            <ul class="list">
-              <li>3 Custom Designed Pages</li>
-              <li>Custom Favicon &amp; Fast Load</li>
-              <li>Lead &amp; Booking Integration</li>
-            </ul>
-          </div>
-          <button class="btn btn-primary" onclick="bookPlan('3 Page Website', '₹3,000 one-time')">Select Plan</button>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag-pill">Web Pro</span>
-            <h3>5 Page Website</h3>
-            <div class="price">₹5,000 <span>one-time</span></div>
-            <p class="desc">Complete agency or business website with portfolio and service pages.</p>
-            <ul class="list">
-              <li>5 Full Custom Pages</li>
-              <li>SEO-Ready Structure &amp; Favicon</li>
-              <li>Priority Delivery &amp; Support</li>
-            </ul>
-          </div>
-          <button class="btn btn-outline" onclick="bookPlan('5 Page Website', '₹5,000 one-time')">Select Plan</button>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag-pill">Tailored</span>
-            <h3>Custom Website</h3>
-            <div class="price">Custom <span>quote</span></div>
-            <p class="desc">Need more pages, custom features, or a Web + SMM combo? Let's build it.</p>
-            <ul class="list">
-              <li>Custom Page Count &amp; Layout</li>
-              <li>Optional SMM Add-On</li>
-              <li>Flexible Project Quote</li>
-            </ul>
-          </div>
-          <a href="contact.html?service=Custom+Website" class="btn btn-outline">Request Custom Site</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="cta-box">
-        <h2>Ready to Launch Your Website or Scale Your Social Media?</h2>
-        <p style="color:var(--muted); max-width:580px; margin:12px auto 24px;">Pick any plan or tell us your exact requirement—reach us directly at <strong style="color:#f8fafc;">apexseam@gmail.com</strong>.</p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn btn-primary">Start Your Project</a>
-          <a href="mailto:apexseam7@gmail.com" class="btn btn-outline">Email: apexseam@gmail.com</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-<footer>
-  <div class="container footer-inner">
-    <div style="display:flex; align-items:center; gap:10px;">
-      <img src="favicon.png" alt="ApexSeam" style="width:26px; height:26px; border-radius:6px;" />
-      <span><strong style="color:#f8fafc;">ApexSeam</strong> — Web Building &amp; Social Media Management Agency</span>
-    </div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services &amp; Plans</a>
-      <a href="portfolio.html">Sample Blueprints</a>
-      <a href="contact.html">Start Project</a>
-      <a href="mailto:apexseam7@gmail.com">apexseam@gmail.com</a>
     </div>
   </div>
-</footer>
+</section>
+</main>
 
-  
-<script>
-  function toggleMenu(open) {
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:6px;">
+          <img src="favicon.png" alt="ApexSeam" class="brand-logo" style="width:28px;height:28px;" />
+          <span style="font-size:1.1rem;">ApexSeam</span>
+        </a>
+        <p>Web Development, Social Media Management & Retention Video Editing with SEO.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services & Plans</a>
+        <a href="portfolio.html">Blueprints</a>
+        <a href="contact.html">Contact</a>
+        <a href="mailto:apexseam7@gmail.com" style="color:var(--accent);">apexseam@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
     const drawer = document.getElementById('mobileDrawer');
-    if (open) {
-      drawer.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    } else {
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
+    if (openBtn && closeBtn && drawer) {
+      openBtn.addEventListener('click', () => {
+        drawer.classList.add('open');
+        document.body.classList.add('menu-open');
+      });
+      closeBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        document.body.classList.remove('menu-open');
+      });
     }
-  }
-
-  function bookPlan(planName, priceText) {
-    const subject = encodeURIComponent("ApexSeam Plan Inquiry: " + planName + " (" + priceText + ")");
-    const body = encodeURIComponent(
-      "Hi ApexSeam Team,\n\n" +
-      "I want to book the following plan:\n" +
-      "• Selected Plan: " + planName + "\n" +
-      "• Pricing: " + priceText + "\n" +
-      "• Business / Brand Name: \n" +
-      "• Instagram / Website Link (if any): \n" +
-      "• Additional Requirements: \n\n" +
-      "Please share the next steps."
-    );
-    window.location.href = "mailto:apexseam7@gmail.com?subject=" + subject + "&body=" + body;
-  }
-</script>
-
+  </script>
 </body>
 </html>
