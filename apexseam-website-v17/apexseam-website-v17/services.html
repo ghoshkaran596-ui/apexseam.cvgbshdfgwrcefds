@@ -6,671 +6,382 @@
   <title>Services & Packs — ApexSeam</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <style>
-
 :root {
-  --bg: #090d16;
-  --surface: #111827;
-  --surface-hover: #1a2234;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(56, 189, 248, 0.35);
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-2: #162036;
+  --border: rgba(148, 163, 184, 0.14);
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #38bdf8;
-  --primary-dark: #0284c7;
-  --accent: #818cf8;
-  --success: #10b981;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --btn-bg: #38bdf8;
+  --btn-text: #06101f;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg);
+  background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+              radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.07), transparent 45%),
+              var(--bg);
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-    radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 35%);
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
 /* Navbar */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(9, 13, 22, 0.85);
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(7, 11, 20, 0.85);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
-
-.nav-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 72px;
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 74px;
 }
-
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 11px;
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
 }
-
-.brand img {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-links a {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text);
-}
-
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 0.94rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
 .nav-cta {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #060913 !important;
-  font-weight: 700 !important;
-  padding: 9px 18px;
-  border-radius: 8px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--btn-bg); color: var(--btn-text) !important;
+  padding: 9px 18px; border-radius: 8px; font-weight: 700 !important;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3); }
 
-.nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+/* Mobile Menu */
+.menu-btn {
+  display: none; background: transparent; border: 1px solid var(--border);
+  color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
 }
-
-.mobile-btn {
-  display: none;
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 1.2rem;
-  cursor: pointer;
+.mobile-drawer {
+  display: none; position: fixed; inset: 74px 0 0 0; z-index: 99;
+  background: rgba(7, 11, 20, 0.98); padding: 28px 24px;
+  flex-direction: column; gap: 20px; border-top: 1px solid var(--border);
 }
+.mobile-drawer.open { display: flex; }
+.mobile-drawer a { font-size: 1.1rem; font-weight: 600; color: var(--text); padding: 8px 0; }
 
-/* Animations */
-@keyframes floatBadge {
-  0%, 100% { transform: translateY(0px); }
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--btn-bg); color: var(--btn-text);
+  padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 0.96rem;
+  border: none; cursor: pointer; transition: transform 0.22s, box-shadow 0.22s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(56, 189, 248, 0.32); }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); padding: 13px 24px; border-radius: 10px;
+  font-weight: 600; font-size: 0.96rem; cursor: pointer;
+  transition: border-color 0.22s, transform 0.22s, background 0.22s;
+}
+.btn-secondary:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-2px); }
+
+/* Hero Left-Aligned */
+.hero { padding: 84px 0 64px; text-align: left; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--accent); padding: 6px 14px; border-radius: 999px;
+  font-size: 0.84rem; font-weight: 600; margin-bottom: 22px;
+  animation: floatPill 3.6s ease-in-out infinite;
+}
+@keyframes floatPill {
+  0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
-
-@keyframes gradientShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hero & Sections */
-.hero {
-  padding: 84px 0 64px;
-  text-align: center;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid var(--border-accent);
-  color: var(--primary);
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 22px;
-  animation: floatBadge 3.5s ease-in-out infinite;
-}
-
 .hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  max-width: 820px;
-  margin: 0 auto 20px;
+  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+  font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
+  max-width: 820px; margin-bottom: 20px;
 }
-
 .gradient-text {
   background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientShimmer 5s linear infinite;
+  animation: shimmer 5s linear infinite;
 }
-
+@keyframes shimmer { to { background-position: 200% center; } }
 .hero p {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  max-width: 650px;
-  margin: 0 auto 34px;
+  font-size: 1.08rem; color: var(--muted); max-width: 640px;
+  margin-bottom: 32px;
 }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-start; }
 
-.btn-group {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
+/* Metrics */
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  margin: 24px 0 76px;
 }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  border: none;
+.metric-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px 20px; text-align: left;
+  transition: transform 0.25s, border-color 0.25s;
 }
+.metric-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.4); }
+.metric-val { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+.metric-label { font-size: 0.88rem; color: var(--muted); }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #060913;
-  font-weight: 700;
+/* Sections & Cards */
+.section { padding: 64px 0; }
+.section-head { margin-bottom: 40px; text-align: left; }
+.section-tag {
+  color: var(--accent); font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
 }
+.section-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+.section-head p { color: var(--muted); max-width: 640px; }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.3);
-}
-
-.btn-outline {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--border-accent);
-  transform: translateY(-2px);
-}
-
-/* Cards & Grids */
-.section {
-  padding: 64px 0;
-}
-
-.section-header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 48px;
-}
-
-.section-header h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-}
-
-.section-header p {
-  color: var(--text-muted);
-  font-size: 1rem;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  display: flex;
-  flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px; display: flex; flex-direction: column;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
-
 .card:hover {
   transform: translateY(-5px);
-  border-color: var(--border-accent);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
 }
-
-.card.featured {
-  border-color: var(--border-accent);
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.07) 0%, var(--surface) 100%);
-  position: relative;
+.card.featured { border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), var(--surface)); }
+.badge {
+  display: inline-block; width: fit-content; font-size: 0.75rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 14px;
+  background: rgba(56, 189, 248, 0.14); color: var(--accent);
 }
+.card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex-grow: 1; }
+.checklist li { font-size: 0.91rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 9px; }
+.checklist li::before { content: "✓"; color: var(--accent); font-weight: 800; }
 
-.tag-pill {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--primary);
-  margin-bottom: 14px;
-  width: fit-content;
-}
-
-.card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: var(--text-muted);
-  font-size: 0.94rem;
-  margin-bottom: 18px;
-}
-
-.feature-list {
-  list-style: none;
-  margin-bottom: 24px;
-  flex-grow: 1;
-}
-
-.feature-list li {
-  color: #cbd5e1;
-  font-size: 0.92rem;
-  padding: 6px 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.feature-list li::before {
-  content: "✓";
-  color: var(--primary);
-  font-weight: 800;
-}
-
-.card .btn {
-  width: 100%;
-  margin-top: auto;
-}
-
-/* Metrics Bar */
-.metrics-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin: 20px 0 40px;
-}
-
-.metric-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  text-align: center;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.metric-box:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-accent);
-}
-
-.metric-box strong {
-  display: block;
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: var(--primary);
-  margin-bottom: 4px;
-}
-
-.metric-box span {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-/* CTA Banner */
+/* CTA Box */
 .cta-banner {
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
-  border: 1px solid var(--border-accent);
-  border-radius: 20px;
-  padding: 48px 32px;
-  text-align: center;
-  margin: 40px 0;
+  border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 20px;
+  padding: 48px 36px; text-align: left; margin: 40px 0 70px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
 }
-
-.cta-banner h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.cta-banner p {
-  color: var(--text-muted);
-  max-width: 580px;
-  margin: 0 auto 26px;
-}
+.cta-banner h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+.cta-banner p { color: var(--muted); max-width: 560px; }
 
 /* Footer */
 footer {
-  border-top: 1px solid var(--border);
-  padding: 44px 0 32px;
-  margin-top: 60px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  border-top: 1px solid var(--border); padding: 40px 0;
+  color: var(--muted); font-size: 0.9rem;
 }
-
-.footer-grid {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+.footer-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
 }
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-links a:hover { color: var(--text); }
 
-.footer-links {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
+/* Scroll Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
-.footer-links a:hover {
-  color: var(--text);
-}
-
-/* Mobile Responsive */
 @media (max-width: 900px) {
-  .grid-3, .grid-4, .metrics-bar {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
 }
-
-@media (max-width: 680px) {
-  .grid-3, .grid-2, .grid-4, .metrics-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .mobile-btn {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: #0b1120;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    padding: 20px 24px;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+  .hero { padding: 56px 0 40px; }
 }
-
-
-  </style>
+</style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
+    <div class="container nav-inner">
       <a href="index.html" class="brand">
         <img src="favicon.png" alt="ApexSeam Logo" />
         <span>ApexSeam</span>
       </a>
-      <button class="mobile-btn" id="mobileBtn" aria-label="Toggle Menu">☰</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-<a href="services.html" class="active">Services</a>
-<a href="portfolio.html">Blueprints</a>
-<a href="contact.html" class="nav-cta">Start Project</a>
+      <nav class="nav-links">
+        <a href="index.html" >Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="portfolio.html" >Blueprints</a>
+        <a href="contact.html" class="nav-cta">Start Project</a>
       </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
     </div>
   </header>
-
-
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Blueprints</a>
+    <a href="contact.html" class="btn-primary">Start Project</a>
+  </div>
   <main>
-    <section class="hero" style="padding-bottom: 36px;">
-      <div class="container reveal">
-        <div class="badge">🎯 Tailored Service Packs</div>
-        <h1>Flexible Packs Built for <span class="gradient-text">Measurable Growth.</span></h1>
-        <p>Select a structured pack below or request a completely custom scope—every quote is tailored to your content goals and turnaround needs.</p>
+<section class="hero" style="padding-bottom: 32px;">
+  <div class="container">
+    <div class="pill">&#128640; Tailored Growth Packages</div>
+    <h1>Services &amp; <span class="gradient-text">Custom Packs</span></h1>
+    <p>Select any structured deliverables pack below to get a custom quote tailored to your niche, or request a completely custom scope.</p>
+  </div>
+</section>
+
+<section class="section" id="video-seo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Service 01</div>
+      <h2>Video Editing with SEO</h2>
+      <p>High-retention short-form and long-form video editing paired with search-engine optimization for YouTube and Instagram.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <span class="badge">Creator Growth Pack</span>
+        <h3>12 Shorts + 3 Long Videos</h3>
+        <p>Ideal for creators and coaches scaling both short-form discovery and long-form authority.</p>
+        <ul class="checklist">
+          <li>12 High-Retention Shorts / Reels with captions</li>
+          <li>3 Full Long-Form Edited Videos</li>
+          <li>Complete YouTube SEO (Titles, Tags &amp; Descriptions)</li>
+          <li>Fast delivery &amp; revision support</li>
+        </ul>
+        <a href="contact.html?plan=Video%20Editing%20%2B%20SEO%3A%2012%20Shorts%20%2B%203%20Long%20Videos" class="btn-primary">Get a Custom Quote &rarr;</a>
       </div>
-    </section>
-
-    <!-- 1. Video Editing with SEO -->
-    <section class="section" id="video-seo" style="padding-top: 28px;">
-      <div class="container">
-        <div class="section-header reveal" style="margin-bottom: 36px;">
-          <span class="tag-pill">Service 01</span>
-          <h2>Video Editing with SEO</h2>
-          <p>High-retention short-form and long-form video editing paired with search-optimized titles, descriptions, and tags.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card featured reveal">
-            <span class="tag-pill">Growth Pack</span>
-            <h3>12 Shorts + 3 Long Videos</h3>
-            <p>Ideal for creators and brands scaling both short-form discovery and deep long-form authority.</p>
-            <ul class="feature-list">
-              <li>12 high-retention Shorts/Reels with dynamic captions</li>
-              <li>3 edited long-form YouTube videos (cuts, B-roll &amp; SFX)</li>
-              <li>Full YouTube SEO (titles, descriptions, tags &amp; chapters)</li>
-              <li>Hook optimization for higher average view duration</li>
-            </ul>
-            <a href="contact.html?plan=Video%20Editing%20%2B%20SEO%3A%2012%20Shorts%20%2B%203%20Long%20Videos" class="btn btn-primary">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Scale Pack</span>
-            <h3>15 Shorts + 5 Long Videos</h3>
-            <p>High-volume monthly production engine for active channels publishing multiple times every week.</p>
-            <ul class="feature-list">
-              <li>15 viral-paced Shorts/Reels with motion graphics</li>
-              <li>5 full-length YouTube videos with retention pacing</li>
-              <li>Complete search SEO + competitor keyword mapping</li>
-              <li>Priority turnaround &amp; dedicated revision rounds</li>
-            </ul>
-            <a href="contact.html?plan=Video%20Editing%20%2B%20SEO%3A%2015%20Shorts%20%2B%205%20Long%20Videos" class="btn btn-outline">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Flexible</span>
-            <h3>Custom Editing + SEO</h3>
-            <p>Need a specific mix of podcasts, gaming edits, documentary-style videos, or weekly Reels?</p>
-            <ul class="feature-list">
-              <li>Custom video count &amp; duration tailored to your workflow</li>
-              <li>Channel audit, SEO metadata &amp; playlist structuring</li>
-              <li>Flexible weekly or monthly delivery schedule</li>
-              <li>Direct coordination via Email or WhatsApp</li>
-            </ul>
-            <a href="contact.html?plan=Custom%20Video%20Editing%20%2B%20SEO" class="btn btn-outline">Request Custom</a>
-          </div>
-        </div>
+      <div class="card featured reveal">
+        <span class="badge">Scale Pack</span>
+        <h3>15 Shorts + 5 Long Videos</h3>
+        <p>Full-month content engine designed for maximum channel reach, watch time, and search ranking.</p>
+        <ul class="checklist">
+          <li>15 Viral-Style Shorts / Reels with sound design</li>
+          <li>5 Long-Form Edited Videos with B-roll &amp; graphics</li>
+          <li>Full Search SEO + Thumbnail optimization tips</li>
+          <li>Priority turnaround queue</li>
+        </ul>
+        <a href="contact.html?plan=Video%20Editing%20%2B%20SEO%3A%2015%20Shorts%20%2B%205%20Long%20Videos" class="btn-primary">Get a Custom Quote &rarr;</a>
       </div>
-    </section>
-
-    <!-- 2. Social Media Management -->
-    <section class="section" id="smm">
-      <div class="container">
-        <div class="section-header reveal" style="margin-bottom: 36px;">
-          <span class="tag-pill">Service 02</span>
-          <h2>Social Media Management (SMM)</h2>
-          <p>End-to-end Instagram &amp; Facebook page management to keep your brand active, cohesive, and converting.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card featured reveal">
-            <span class="tag-pill">Most Popular</span>
-            <h3>12 Posts + 3 Reels</h3>
-            <p>Balanced monthly content mix combining high-trust feed posts with reach-driving short Reels.</p>
-            <ul class="feature-list">
-              <li>12 custom-designed static posts / carousels per month</li>
-              <li>3 edited short-form Reels with trending hooks</li>
-              <li>Engaging captions, CTAs &amp; targeted hashtag sets</li>
-              <li>Consistent brand colors &amp; clean profile grid</li>
-            </ul>
-            <a href="contact.html?plan=SMM%3A%2012%20Posts%20%2B%203%20Reels%20%2F%20Month" class="btn btn-primary">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Full Growth</span>
-            <h3>15 Posts + 5 Reels</h3>
-            <p>High-frequency publishing plan built for businesses looking to dominate local and niche feeds.</p>
-            <ul class="feature-list">
-              <li>15 branded posts &amp; educational/promo carousels</li>
-              <li>5 retention-edited Reels per month</li>
-              <li>Content calendar planning &amp; audience engagement hooks</li>
-              <li>Monthly performance check-in &amp; optimization</li>
-            </ul>
-            <a href="contact.html?plan=SMM%3A%2015%20Posts%20%2B%205%20Reels%20%2F%20Month" class="btn btn-outline">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Flexible</span>
-            <h3>Custom SMM Plan</h3>
-            <p>Want Reels-only growth, multi-platform management, or a tailored posting schedule?</p>
-            <ul class="feature-list">
-              <li>Custom monthly post &amp; Reel volume</li>
-              <li>Multi-account support (Instagram, Facebook, LinkedIn)</li>
-              <li>Tailored branding templates &amp; launch campaigns</li>
-              <li>Direct support via Email or WhatsApp</li>
-            </ul>
-            <a href="contact.html?plan=Custom%20SMM%20Plan" class="btn btn-outline">Request Custom</a>
-          </div>
-        </div>
+      <div class="card reveal">
+        <span class="badge">Flexible Scope</span>
+        <h3>Custom Editing + SEO</h3>
+        <p>Need a specific number of Reels, podcast clips, or dedicated monthly editing? Build your own plan.</p>
+        <ul class="checklist">
+          <li>Choose your exact Shorts &amp; Long video count</li>
+          <li>Custom editing style matched to your channel</li>
+          <li>SEO metadata &amp; upload-ready files</li>
+          <li>Tailored quote based on your volume</li>
+        </ul>
+        <a href="contact.html?plan=Custom%20Editing%20%2B%20SEO" class="btn-secondary">Request Custom &rarr;</a>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- 3. Website Building -->
-    <section class="section" id="web">
-      <div class="container">
-        <div class="section-header reveal" style="margin-bottom: 36px;">
-          <span class="tag-pill">Service 03</span>
-          <h2>Website Building</h2>
-          <p>Clean, fast-loading, mobile-responsive websites designed to turn visitors into real inquiries.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card featured reveal">
-            <span class="tag-pill">Business Standard</span>
-            <h3>3 Page Website</h3>
-            <p>Ideal for startups, coaches, and local businesses needing Home, Services, and Contact pages.</p>
-            <ul class="feature-list">
-              <li>3 custom-designed responsive pages (Home, Services, Contact)</li>
-              <li>Mobile-first dark or light modern UI</li>
-              <li>Direct WhatsApp &amp; Email lead forms integrated</li>
-              <li>Fast loading speed &amp; clean on-page SEO tags</li>
-            </ul>
-            <a href="contact.html?plan=Website%20Building%3A%203%20Page%20Website" class="btn btn-primary">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Complete Authority</span>
-            <h3>5 Page Website</h3>
-            <p>Full-scale agency, clinic, institute, or brand website with dedicated showcase and service sections.</p>
-            <ul class="feature-list">
-              <li>5 interconnected pages (Home, About, Services, Showcase, Contact)</li>
-              <li>Smooth scroll animations &amp; interactive UI components</li>
-              <li>Custom favicon, metadata &amp; conversion CTAs</li>
-              <li>Deployment assistance on Vercel, Netlify, or custom domain</li>
-            </ul>
-            <a href="contact.html?plan=Website%20Building%3A%205%20Page%20Website" class="btn btn-outline">Get a Custom Quote</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="tag-pill">Flexible</span>
-            <h3>Custom Website</h3>
-            <p>Need more pages, custom calculators, booking flows, or a complete website redesign?</p>
-            <ul class="feature-list">
-              <li>Custom page count &amp; interactive feature scope</li>
-              <li>Tailored layout built around your exact brand identity</li>
-              <li>Speed optimization &amp; responsive cross-device testing</li>
-              <li>Direct consultation via Email or WhatsApp</li>
-            </ul>
-            <a href="contact.html?plan=Custom%20Website%20Build" class="btn btn-outline">Request Custom</a>
-          </div>
-        </div>
+<section class="section" id="smm">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Service 02</div>
+      <h2>Social Media Management</h2>
+      <p>Done-for-you graphic posts, carousels, and Reels to keep your brand active and trustworthy every month.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <span class="badge">Active Feed Pack</span>
+        <h3>12 Posts + 3 Reels / Month</h3>
+        <p>Balanced monthly management combining crisp static/carousel posts with high-reach Reels.</p>
+        <ul class="checklist">
+          <li>12 Custom Branded Posts / Carousels</li>
+          <li>3 Edited Promotional or Educational Reels</li>
+          <li>Engaging captions &amp; niche hashtags</li>
+          <li>Consistent visual grid layout</li>
+        </ul>
+        <a href="contact.html?plan=SMM%3A%2012%20Posts%20%2B%203%20Reels%20%2F%20Month" class="btn-primary">Get a Custom Quote &rarr;</a>
       </div>
-    </section>
-  </main>
+      <div class="card featured reveal">
+        <span class="badge">Growth Engine Pack</span>
+        <h3>15 Posts + 5 Reels / Month</h3>
+        <p>High-frequency publishing built to boost organic reach, profile visits, and inbound inquiries.</p>
+        <ul class="checklist">
+          <li>15 Custom Graphic Posts &amp; Carousels</li>
+          <li>5 High-Retention Reels with hooks &amp; captions</li>
+          <li>Monthly content calendar &amp; strategy</li>
+          <li>Bio &amp; highlight cover optimization</li>
+        </ul>
+        <a href="contact.html?plan=SMM%3A%2015%20Posts%20%2B%205%20Reels%20%2F%20Month" class="btn-primary">Get a Custom Quote &rarr;</a>
+      </div>
+      <div class="card reveal">
+        <span class="badge">Flexible Scope</span>
+        <h3>Custom SMM Plan</h3>
+        <p>Want daily Reels, multi-platform management, or a custom monthly content mix? Tell us what you need.</p>
+        <ul class="checklist">
+          <li>Custom monthly post &amp; Reel frequency</li>
+          <li>Instagram, Facebook, or LinkedIn coverage</li>
+          <li>Brand-matched templates &amp; copywriting</li>
+          <li>Custom quote tailored to your business</li>
+        </ul>
+        <a href="contact.html?plan=Custom%20SMM%20Plan" class="btn-secondary">Request Custom &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-
+<section class="section" id="web">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Service 03</div>
+      <h2>Website Building</h2>
+      <p>Fast, responsive, modern websites built to turn visitors into paying customers.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <span class="badge">Business Starter</span>
+        <h3>3 Page Website</h3>
+        <p>Clean multi-page site (Home, Services, Contact) ideal for local businesses, clinics, and coaches.</p>
+        <ul class="checklist">
+          <li>3 Custom-Designed Responsive Pages</li>
+          <li>Mobile-first dark or light modern UI</li>
+          <li>Direct WhatsApp &amp; Email lead forms</li>
+          <li>Fast hosting deployment support</li>
+        </ul>
+        <a href="contact.html?plan=Website%3A%203%20Page%20Website" class="btn-primary">Get a Custom Quote &rarr;</a>
+      </div>
+      <div class="card featured reveal">
+        <span class="badge">Full Agency / Brand Site</span>
+        <h3>5 Page Website</h3>
+        <p>Complete digital headquarters with dedicated pages for Services, Portfolio/Blueprints, About &amp; Contact.</p>
+        <ul class="checklist">
+          <li>5 Custom Responsive Pages with animations</li>
+          <li>SEO-ready structure &amp; fast load speed</li>
+          <li>Interactive forms &amp; custom domain setup</li>
+          <li>7 days post-launch tweak support</li>
+        </ul>
+        <a href="contact.html?plan=Website%3A%205%20Page%20Website" class="btn-primary">Get a Custom Quote &rarr;</a>
+      </div>
+      <div class="card reveal">
+        <span class="badge">Flexible Scope</span>
+        <h3>Custom Website</h3>
+        <p>Need more pages, custom sections, or a specific reference design replicated? Request a custom build.</p>
+        <ul class="checklist">
+          <li>Any page count or custom layout architecture</li>
+          <li>Tailored interactive components &amp; forms</li>
+          <li>Cross-device responsive testing</li>
+          <li>Custom quote based on project scope</li>
+        </ul>
+        <a href="contact.html?plan=Custom%20Website" class="btn-secondary">Request Custom &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
   <footer>
-    <div class="container footer-grid">
+    <div class="container footer-inner">
       <div>
-        <div class="brand" style="font-size: 1.1rem; margin-bottom: 6px;">
-          <img src="favicon.png" alt="ApexSeam Logo" style="width: 24px; height: 24px;" />
-          <span>ApexSeam</span>
-        </div>
-        <p>Full-Service Digital Growth Agency • Web, SMM &amp; Video SEO</p>
-        <p style="margin-top: 4px;">Contact: <a href="mailto:apexseam7@gmail.com" style="color: var(--primary);">apexseam7@gmail.com</a></p>
+        <strong style="color:var(--text);">ApexSeam</strong> — Full-Service Digital Growth Studio &bull; Contact: <a href="mailto:apexseam7@gmail.com" style="color:var(--accent);">apexseam7@gmail.com</a>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
@@ -680,28 +391,25 @@ footer {
       </div>
     </div>
   </footer>
+  
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
-  <script>
-
-const mobileBtn = document.getElementById('mobileBtn');
-const navLinks = document.getElementById('navLinks');
-if (mobileBtn && navLinks) {
-  mobileBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-
-  </script>
+  
 </body>
 </html>
