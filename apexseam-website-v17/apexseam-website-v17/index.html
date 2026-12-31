@@ -3,483 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexSeam — Web Development, SMM & Video Editing with SEO</title>
+  <title>ApexSeam — Video Editing with SEO & Social Media Management</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <style>
 :root {
-  --bg-primary: #0B101B;
-  --bg-secondary: #111827;
-  --bg-card: #161F30;
-  --bg-card-hover: #1C273D;
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --accent-blue: #3B82F6;
-  --accent-blue-light: #60A5FA;
-  --accent-glow: rgba(59, 130, 246, 0.25);
-  --border-color: rgba(148, 163, 184, 0.14);
-  --badge-bg: rgba(59, 130, 246, 0.12);
-  --green-bg: rgba(16, 185, 129, 0.14);
-  --green-text: #34D399;
+  --bg: #0b0f19;
+  --bg-card: #111827;
+  --bg-card-hover: #161f33;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(14, 165, 233, 0.35);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #0ea5e9;
+  --accent-hover: #38bdf8;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.12);
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-  background-color: var(--bg-primary);
-  background-image: radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
-                    radial-gradient(circle at 85% 25%, rgba(96, 165, 250, 0.07) 0%, transparent 40%);
-  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
 /* Navbar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(11, 16, 27, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-color);
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11, 15, 25, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
 }
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.nav-wrap {
+  display: flex; align-items: center; justify-content: space-between;
   height: 72px;
 }
-
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
 }
-
-.brand img {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 0.94rem; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.94rem;
+  transition: all 0.22s ease; cursor: pointer; border: none;
 }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-links a {
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text-primary);
-}
-
-.nav-cta {
-  background: var(--accent-blue);
-  color: #fff !important;
-  padding: 10px 18px;
-  border-radius: 9px;
-  font-weight: 600 !important;
-  font-size: 0.9rem !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.nav-cta:hover {
-  background: #2563EB;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px var(--accent-glow);
-}
-
-.mobile-btn {
-  display: none;
-  background: none;
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 1.15rem;
-  cursor: pointer;
-}
-
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 24px 24px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.mobile-menu.open {
-  display: flex;
-}
-
-/* Badges & Typography */
-.pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--badge-bg);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: var(--accent-blue-light);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  animation: floatSlow 4s ease-in-out infinite;
-}
-
-.free-bonus-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--green-bg);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  color: var(--green-text);
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #60A5FA, #93C5FD, #3B82F6);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 5s linear infinite;
-}
-
-/* Buttons */
-.btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: center;
-}
-
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--accent-blue);
-  color: #fff;
-  padding: 13px 24px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.96rem;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: var(--accent); color: #0b0f19;
+  box-shadow: 0 4px 18px rgba(14, 165, 233, 0.25);
 }
-
-.btn-primary:hover {
-  background: #2563EB;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px var(--accent-glow);
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.btn-outline {
+  background: rgba(255,255,255,0.03); color: var(--text);
+  border: 1px solid var(--border);
 }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  padding: 13px 24px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.96rem;
-  border: 1px solid var(--border-color);
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.btn-secondary:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(96, 165, 250, 0.45);
-  transform: translateY(-2px);
-}
-
+.btn-outline:hover { border-color: var(--accent); background: rgba(14,165,233,0.08); transform: translateY(-2px); }
 .btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #10B981;
-  color: #052E16;
-  padding: 13px 24px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.96rem;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: #22c55e; color: #052e16;
+  box-shadow: 0 4px 18px rgba(34, 197, 94, 0.22);
 }
+.btn-whatsapp:hover { background: #4ade80; transform: translateY(-2px); }
 
-.btn-whatsapp:hover {
-  background: #34D399;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+/* Mobile Menu */
+.menu-btn {
+  display: none; background: none; border: 1px solid var(--border);
+  color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
 }
-
-/* Sections & Grids */
-.hero {
-  padding: 76px 0 56px;
-  text-align: left;
+.mobile-drawer {
+  display: none; flex-direction: column; gap: 14px;
+  padding: 20px 24px; background: #0f1626; border-bottom: 1px solid var(--border);
 }
+.mobile-drawer.open { display: flex; }
 
-.hero h1 {
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.14;
-  letter-spacing: -0.03em;
-  max-width: 780px;
-  margin-bottom: 20px;
+/* Left-Aligned Hero & Section Headers */
+.hero { padding: 76px 0 56px; text-align: left; }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+  background: rgba(14, 165, 233, 0.12); color: var(--accent-hover);
+  border: 1px solid rgba(14, 165, 233, 0.25); margin-bottom: 20px;
+  animation: floatBadge 3.5s ease-in-out infinite;
 }
-
-.hero p {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  max-width: 650px;
-  margin-bottom: 32px;
-}
-
-.section {
-  padding: 64px 0;
-}
-
-.section-header {
-  text-align: left;
-  margin-bottom: 40px;
-  max-width: 680px;
-}
-
-.section-header h2 {
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-
-.section-header p {
-  color: var(--text-secondary);
-  font-size: 1.02rem;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 48px;
-}
-
-.stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 22px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(96, 165, 250, 0.4);
-}
-
-.stat-card h3 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: var(--accent-blue-light);
-  margin-bottom: 4px;
-}
-
-.stat-card p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(96, 165, 250, 0.45);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-}
-
-.card.featured {
-  border-color: rgba(59, 130, 246, 0.55);
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--bg-card) 100%);
-}
-
-.card h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
-  margin-bottom: 18px;
-}
-
-.feature-list {
-  list-style: none;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.feature-list li {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-}
-
-.feature-list li span.check {
-  color: var(--accent-blue-light);
-  font-weight: 700;
-}
-
-.feature-list li.bonus-item {
-  color: var(--green-text);
-  font-weight: 600;
-}
-
-.cta-box {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(17, 24, 39, 0.95));
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  border-radius: 20px;
-  padding: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-
-/* Footer */
-.footer {
-  border-top: 1px solid var(--border-color);
-  padding: 40px 0;
-  margin-top: 48px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.footer-links a:hover {
-  color: var(--text-primary);
-}
-
-/* Reveal Animation */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-4px); }
 }
-
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+  font-weight: 800; line-height: 1.15; letter-spacing: -0.03em;
+  max-width: 780px; margin-bottom: 18px;
+}
+.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
 @keyframes shimmer {
   0% { background-position: 0% center; }
   100% { background-position: 200% center; }
 }
+.hero p {
+  font-size: 1.08rem; color: var(--muted); max-width: 650px; margin-bottom: 30px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: flex-start; }
+
+/* Sections & Grids */
+.section { padding: 60px 0; }
+.section-head { text-align: left; margin-bottom: 38px; max-width: 680px; }
+.section-head h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+.section-head p { color: var(--muted); font-size: 1rem; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+}
+.card.featured {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
+}
+.tag-pill {
+  display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; padding: 4px 10px; border-radius: 6px;
+  background: rgba(14, 165, 233, 0.14); color: var(--accent-hover); margin-bottom: 14px;
+  width: fit-content;
+}
+.bonus-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 8px;
+  background: var(--green-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);
+  margin-bottom: 14px; width: fit-content;
+}
+.card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; }
+.card p.desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+.feature-list { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+.feature-list li { font-size: 0.92rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 9px; }
+.feature-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+.feature-list li.bonus-item { color: #6ee7b7; font-weight: 600; }
+.feature-list li.bonus-item::before { content: "★"; color: #34d399; }
+
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px; text-align: left;
+}
+.stat-card .num { font-size: 1.65rem; font-weight: 800; color: var(--accent-hover); margin-bottom: 4px; }
+.stat-card .lbl { font-size: 0.88rem; color: var(--muted); }
+
+/* CTA Banner */
+.cta-box {
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(99,102,241,0.1));
+  border: 1px solid var(--border-accent); border-radius: 20px;
+  padding: 44px 36px; text-align: left;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+}
+.cta-box h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
+.cta-box p { color: var(--muted); max-width: 560px; }
+
+/* Form */
+.form-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 32px; max-width: 680px;
+}
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; color: #e2e8f0; }
+.form-control {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  background: #0b0f19; border: 1px solid var(--border);
+  color: var(--text); font-size: 0.95rem; font-family: inherit;
+}
+.form-control:focus { outline: none; border-color: var(--accent); }
+.submit-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.submit-row .btn { flex: 1; min-width: 200px; }
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border); padding: 40px 0; margin-top: 60px;
+  color: var(--muted); font-size: 0.9rem;
+}
+.footer-wrap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-links a:hover { color: var(--text); }
 
 @media (max-width: 900px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media (max-width: 680px) {
+@media (max-width: 720px) {
   .nav-links { display: none; }
-  .mobile-btn { display: inline-flex; }
-  .cta-box { padding: 28px; }
+  .menu-btn { display: inline-block; }
+  .hero { padding: 52px 0 36px; }
 }
 </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
+  <header>
+    <div class="container nav-wrap">
       <a href="index.html" class="brand">
         <img src="favicon.png" alt="ApexSeam Logo" />
         <span>ApexSeam</span>
@@ -488,46 +231,49 @@ a {
         <a href="index.html" class="active">Home</a>
         <a href="services.html" class="">Services</a>
         <a href="portfolio.html" class="">Blueprints</a>
-        <a href="contact.html" class="nav-cta">Start Project</a>
+        <a href="contact.html" class="btn btn-primary">Start Project</a>
       </nav>
-      <button id="mobileMenuBtn" class="mobile-btn" aria-label="Menu">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
     </div>
-    <div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-drawer" id="mobileDrawer">
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="portfolio.html">Blueprints</a>
-      <a href="contact.html" class="nav-cta" style="text-align:center;">Start Project</a>
+      <a href="contact.html" class="btn btn-primary">Start Project</a>
     </div>
   </header>
 
   <main>
-    
 <section class="hero">
   <div class="container">
-    <div class="pill-badge">⚡ Full-Service Digital Growth Studio</div>
-    <h1>High-Converting Websites, Viral Reels & <span class="gradient-text">Search-Ranked Videos.</span></h1>
-    <p>ApexSeam helps creators, startups, and growing businesses scale their online presence with fast modern websites, consistent social media management, and retention-focused video editing with SEO + free thumbnails.</p>
-    <div class="btn-group">
-      <a href="services.html" class="btn-primary">Explore Services & Packs →</a>
-      <a href="portfolio.html" class="btn-secondary">View Sample Blueprints</a>
+    <div class="badge">⚡ Content Editing & Social Growth Studio</div>
+    <h1>Viral Short-Form Reels, <span class="gradient-text">Search-Ranked Videos</span> & Consistent Social Growth.</h1>
+    <p>ApexSeam helps creators, educators, and growing brands scale their views and audience with retention-focused video editing, YouTube SEO, free custom thumbnails, and hands-free Instagram management.</p>
+    <div class="hero-actions">
+      <a href="services.html" class="btn btn-primary">Explore Services & Packs →</a>
+      <a href="portfolio.html" class="btn btn-outline">View Sample Blueprints</a>
     </div>
+  </div>
+</section>
 
-    <div class="stats-grid reveal">
+<section class="section" style="padding-top:10px;">
+  <div class="container">
+    <div class="grid-4 reveal">
       <div class="stat-card">
-        <h3>3-in-1</h3>
-        <p>Web, Social & Video SEO Stack</p>
+        <div class="num">2-in-1</div>
+        <div class="lbl">Video Editing + Social Growth</div>
       </div>
       <div class="stat-card">
-        <h3>48–72 Hrs</h3>
-        <p>Fast Website & Edit Turnaround</p>
+        <div class="num">Free</div>
+        <div class="lbl">Custom Thumbnails Included</div>
       </div>
       <div class="stat-card">
-        <h3>Free</h3>
-        <p>High-CTR Thumbnails Included</p>
+        <div class="num">48–72 Hrs</div>
+        <div class="lbl">Fast Content Turnaround</div>
       </div>
       <div class="stat-card">
-        <h3>Custom</h3>
-        <p>Tailored Quotes for Every Goal</p>
+        <div class="num">100%</div>
+        <div class="lbl">Flexible Custom Quotes</div>
       </div>
     </div>
   </div>
@@ -535,52 +281,39 @@ a {
 
 <section class="section">
   <div class="container">
-    <div class="section-header reveal">
-      <h2>Everything Your Brand Needs to Grow Online</h2>
-      <p>Three focused growth pillars built to turn viewers into loyal followers and paying customers.</p>
+    <div class="section-head reveal">
+      <h2>Two Core Growth Engines Under One Roof</h2>
+      <p>Everything you need to turn raw footage into high-retention videos and keep your social pages active every single week.</p>
     </div>
-
-    <div class="grid-3">
-      <div class="card reveal">
+    <div class="grid-2">
+      <div class="card featured reveal">
         <div>
-          <div class="pill-badge" style="animation:none;margin-bottom:14px;">01 · Video Editing + SEO</div>
-          <h3>Retention Editing, SEO & Free Thumbnails</h3>
-          <p>Frame-accurate cuts, dynamic captions, sound design, searchable YouTube/Instagram SEO metadata, and click-worthy custom thumbnails included free.</p>
+          <div class="bonus-pill">🎁 Free Custom Thumbnails Included</div>
+          <h3>Video Editing with SEO</h3>
+          <p class="desc">Retention-driven cuts, dynamic captions, sound design, and complete YouTube/Instagram search optimization so your videos get discovered and watched till the end.</p>
           <ul class="feature-list">
-            <li><span class="check">✓</span> High-retention Shorts, Reels & Long-Form edits</li>
-            <li><span class="check">✓</span> Keyword-researched titles, tags & descriptions</li>
-            <li class="bonus-item"><span class="check">★</span> Free custom high-CTR thumbnails included</li>
+            <li>High-retention Shorts, Reels & Long-Form YouTube edits</li>
+            <li>Search-ranked titles, descriptions, tags & keyword research</li>
+            <li class="bonus-item">Free high-CTR custom thumbnails with every pack</li>
+            <li>Hook optimization in the first 3 seconds</li>
           </ul>
         </div>
-        <a href="services.html#video-seo" class="btn-secondary">View Video + SEO Packs →</a>
+        <a href="services.html#video-seo" class="btn btn-primary">View Video + SEO Packs →</a>
       </div>
 
       <div class="card reveal">
         <div>
-          <div class="pill-badge" style="animation:none;margin-bottom:14px;">02 · Social Media Management</div>
-          <h3>Consistent Posts & Reels Growth</h3>
-          <p>Done-for-you Instagram and social content calendars that keep your profile active, build brand trust, and drive inbound leads every week.</p>
+          <div class="tag-pill">Monthly Consistency</div>
+          <h3>Social Media Management (SMM)</h3>
+          <p class="desc">Never miss a posting day again. We design branded carousel posts, edit engaging Reels, write captions, and handle your monthly content calendar.</p>
           <ul class="feature-list">
-            <li><span class="check">✓</span> Branded carousels, graphics & Reels</li>
-            <li><span class="check">✓</span> Hook-driven captions & hashtag strategy</li>
-            <li><span class="check">✓</span> Monthly content calendar & scheduling</li>
+            <li>Consistent monthly Posts + Reels publishing schedule</li>
+            <li>Clean grid aesthetics, captions & niche hashtag strategy</li>
+            <li>Profile bio optimization & content planning</li>
+            <li>Custom plans tailored to your posting goals</li>
           </ul>
         </div>
-        <a href="services.html#smm" class="btn-secondary">View SMM Packs →</a>
-      </div>
-
-      <div class="card reveal">
-        <div>
-          <div class="pill-badge" style="animation:none;margin-bottom:14px;">03 · Website Building</div>
-          <h3>Fast, Mobile-Ready Business Websites</h3>
-          <p>Clean multi-page websites engineered for speed, clear storytelling, and instant WhatsApp/Email lead capture across every device.</p>
-          <ul class="feature-list">
-            <li><span class="check">✓</span> 3-Page & 5-Page custom responsive builds</li>
-            <li><span class="check">✓</span> SEO-ready structure & fast load speeds</li>
-            <li><span class="check">✓</span> Direct WhatsApp & Email inquiry integration</li>
-          </ul>
-        </div>
-        <a href="services.html#web" class="btn-secondary">View Web Building Packs →</a>
+        <a href="services.html#smm" class="btn btn-outline">View SMM Packs →</a>
       </div>
     </div>
   </div>
@@ -588,27 +321,30 @@ a {
 
 <section class="section">
   <div class="container">
-    <div class="section-header reveal">
-      <h2>How We Work With You</h2>
-      <p>Simple, transparent execution from initial brief to final launch.</p>
+    <div class="section-head reveal">
+      <h2>How We Work Together</h2>
+      <p>A simple, zero-hassle workflow built for busy creators and business owners.</p>
     </div>
     <div class="grid-3">
       <div class="card reveal">
         <div>
-          <h3>1. Pick a Pack or Custom Scope</h3>
-          <p>Choose a content, video SEO, or website bundle that fits your goals—or request a tailored quote.</p>
+          <div class="tag-pill">Step 01</div>
+          <h3>Share Your Raw Clips & Goals</h3>
+          <p class="desc">Send your Google Drive footage or Instagram handle and pick a pack or custom requirement.</p>
         </div>
       </div>
       <div class="card reveal">
         <div>
-          <h3>2. Share Raw Assets & Brand Brief</h3>
-          <p>Send your raw clips, business details, or references via Email or WhatsApp in under 10 minutes.</p>
+          <div class="tag-pill">Step 02</div>
+          <h3>We Edit, Optimize & Design</h3>
+          <p class="desc">Our team crafts high-retention edits, custom thumbnails, SEO metadata, and social creatives.</p>
         </div>
       </div>
       <div class="card reveal">
         <div>
-          <h3>3. Fast Delivery & Revisions</h3>
-          <p>Receive search-optimized edits, free thumbnails, social creatives, or your live website on schedule.</p>
+          <div class="tag-pill">Step 03</div>
+          <h3>Review, Publish & Scale</h3>
+          <p class="desc">Approve your content in 48–72 hours and watch your reach, watch time, and engagement grow.</p>
         </div>
       </div>
     </div>
@@ -619,60 +355,52 @@ a {
   <div class="container">
     <div class="cta-box reveal">
       <div>
-        <h2 style="font-size:1.8rem;margin-bottom:8px;">Ready to Upgrade Your Digital Presence?</h2>
-        <p style="color:var(--text-secondary);">Get a custom quote tailored to your channel or business goals—reply within 24 hours.</p>
+        <h2>Ready to Scale Your Videos & Social Presence?</h2>
+        <p>Request a custom quote tailored to your channel or brand goals—or reach us directly at <strong style="color:var(--text);">apexseam@gmail.com</strong>.</p>
       </div>
-      <div class="btn-group">
-        <a href="contact.html" class="btn-primary">Get a Custom Quote →</a>
-        <a href="mailto:apexseam7@gmail.com" class="btn-secondary">apexseam@gmail.com</a>
-      </div>
+      <a href="contact.html" class="btn btn-primary">Get a Custom Quote →</a>
     </div>
   </div>
 </section>
+</main>
 
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer>
+    <div class="container footer-wrap">
       <div>
-        <a href="index.html" class="brand" style="margin-bottom:6px;">
-          <img src="favicon.png" alt="ApexSeam Logo" />
-          <span>ApexSeam</span>
-        </a>
-        <p>Web Development, Social Media Management & Video Editing with SEO.</p>
+        <div class="brand" style="margin-bottom:6px;">
+          <img src="favicon.png" alt="ApexSeam Logo" style="width:24px;height:24px;" />
+          <span style="font-size:1.05rem;">ApexSeam</span>
+        </div>
+        <p>© 2026 ApexSeam Content & Social Growth Studio. Contact: <a href="mailto:apexseam7@gmail.com" style="color:var(--accent-hover);">apexseam@gmail.com</a></p>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="portfolio.html">Blueprints</a>
         <a href="contact.html">Start Project</a>
-        <a href="mailto:apexseam7@gmail.com">apexseam@gmail.com</a>
       </div>
     </div>
   </footer>
 
   <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("open");
-    });
-  }
+    
+const menuBtn = document.getElementById('menuBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+if (menuBtn && mobileDrawer) {
+  menuBtn.addEventListener('click', () => {
+    mobileDrawer.classList.toggle('open');
+  });
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  const reveals = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-      }
-    });
-  }, { threshold: 0.1 });
-
-  reveals.forEach((el) => observer.observe(el));
-});
-</script>
-  
+    
+  </script>
 </body>
 </html>
